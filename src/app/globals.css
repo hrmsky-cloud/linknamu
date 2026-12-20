@@ -1,37 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f8f6;
-  --foreground: #17211b;
-  --muted: #57655c;
-  --card: #ffffff;
-  --border: #d5ddd7;
-  --accent: #047857;
+  --foreground: #33241c;
+  --muted: #6f594d;
+  --accent: #a8481f;
+
+  --bg-from: #fffaf0;
+  --bg-to: #fddfcb;
+  --glow-a: rgb(255 255 255 / 0.9);
+  --glow-b: rgb(255 190 152 / 0.5);
+
+  --glass: rgb(255 255 255 / 0.5);
+  --glass-hover: rgb(255 255 255 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.8);
+  --glass-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7), 0 8px 24px -8px rgb(150 84 48 / 0.2);
+
+  --photo-ring: rgb(255 255 255 / 0.9);
+  --photo-shadow:
+    0 2px 6px rgb(150 84 48 / 0.14), 0 18px 36px -10px rgb(150 84 48 / 0.38);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0e1511;
-    --foreground: #e8efea;
-    --muted: #9dada3;
-    --card: #18211c;
-    --border: #2d3a32;
-    --accent: #34d399;
+    --foreground: #f8ece3;
+    --muted: #cbb3a5;
+    --accent: #ffb48c;
+
+    --bg-from: #241a16;
+    --bg-to: #38231a;
+    --glow-a: rgb(255 196 160 / 0.1);
+    --glow-b: rgb(226 120 72 / 0.2);
+
+    --glass: rgb(255 255 255 / 0.08);
+    --glass-hover: rgb(255 255 255 / 0.13);
+    --glass-border: rgb(255 255 255 / 0.16);
+    --glass-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 24px -8px rgb(0 0 0 / 0.45);
+
+    --photo-ring: rgb(255 255 255 / 0.2);
+    --photo-shadow:
+      0 2px 6px rgb(0 0 0 / 0.3), 0 18px 36px -10px rgb(0 0 0 / 0.6);
   }
 }
 
 @theme inline {
-  --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-card: var(--card);
-  --color-border: var(--border);
   --color-accent: var(--accent);
-  --font-sans: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
-    system-ui, sans-serif;
+  --color-glass: var(--glass);
+  --color-glass-hover: var(--glass-hover);
+  --color-glass-border: var(--glass-border);
+  --color-photo-ring: var(--photo-ring);
+  --shadow-glass: var(--glass-shadow);
+  --shadow-photo: var(--photo-shadow);
+  --font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
+  background: var(--bg-to);
   color: var(--foreground);
+}
+
+/* 스크롤해도 움직이지 않는 배경. iOS에서 불안정한 background-attachment: fixed 대신 사용한다. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12% 8%, var(--glow-a), transparent 45%),
+    radial-gradient(circle at 88% 62%, var(--glow-b), transparent 50%),
+    linear-gradient(165deg, var(--bg-from), var(--bg-to));
 }

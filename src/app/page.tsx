@@ -4,7 +4,7 @@ import { links, profile } from "@/data/profile";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-10 px-5 py-12 sm:py-20">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-12 px-7 py-16 sm:py-24">
       <ProfileHeader profile={profile} />
       <LinkList links={links} />
     </main>
